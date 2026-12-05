@@ -22,6 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ru" suppressHydrationWarning>
       <head>
+        <link rel="preload" href="/fonts/manrope-variable.ttf" as="font" type="font/ttf" crossOrigin="anonymous" media="(min-width: 768px) and (pointer: fine), (min-width: 1024px)" />
         <script dangerouslySetInnerHTML={{ __html: `
           (function() {
             try {
@@ -36,17 +37,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               } else if (theme === 'system') {
                 root.classList.add('theme-system');
               }
-              var desktop = window.matchMedia('(min-width: 768px) and (pointer: fine), (min-width: 1024px)');
-              function loadDesktopFont() {
-                if (!desktop.matches || document.getElementById('desktop-font')) return;
-                var link = document.createElement('link');
-                link.id = 'desktop-font';
-                link.rel = 'stylesheet';
-                link.href = 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap';
-                document.head.appendChild(link);
-              }
-              loadDesktopFont();
-              desktop.addEventListener('change', loadDesktopFont);
               root.dataset.accent = allowedAccents.indexOf(accentScheme) >= 0 ? accentScheme : 'green';
             } catch(e) {}
           })();
